@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/*
+ * ProDoc design tokens: "precision instrument".
+ * Aluminium chrome, white surfaces, ink text, hairline rules, and one signal-orange pointer.
+ * Tailwind's default palette is removed on purpose so every colour in the UI comes from here.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-ground: #e9eaec; /* aluminium: app background + sidebar */
+  --color-surface: #ffffff; /* panels, tables, document pages */
+  --color-ink: #0b0c0e; /* text, primary buttons */
+  --color-muted: #5b5f66; /* secondary text */
+  --color-faint: #8a8f98; /* faint text */
+  --color-line: #d6d8dc; /* hairline */
+  --color-line-strong: #c4c7cc; /* hairline-strong */
+  --color-fill: #f3f4f5; /* subtle fill */
+  --color-viewer: #dfe1e4; /* document viewer ground */
+  --color-signal: #ff4f00; /* the pointer: selection, running, focus, progress, key number */
+  --color-danger: #d92d20;
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-xs: 0.75rem; /* 12px: table headers, chips, captions (minimum) */
+  --text-xs--line-height: 1rem;
+  --text-small: 0.8125rem; /* 13px */
+  --text-small--line-height: 1.25rem;
+  --text-sm: 0.875rem; /* 14px body */
+  --text-sm--line-height: 1.375rem;
+  --text-section: 0.9375rem; /* 15px section titles */
+  --text-section--line-height: 1.375rem;
+  --text-section--font-weight: 600;
+  --text-title: 1.75rem; /* 28px page titles */
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 500;
+  --text-figure: 2rem; /* 32px readout values */
+  --text-figure--line-height: 1;
+  --text-figure--letter-spacing: -0.02em;
+  --text-figure--font-weight: 500;
+  --text-code: 0.78125rem; /* 12.5px mono ids, sizes, durations */
+  --text-code--line-height: 1.125rem;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  --shadow-dialog: 0 16px 48px -12px rgb(11 12 14 / 0.28), 0 2px 6px rgb(11 12 14 / 0.08);
+  --shadow-page: 0 1px 2px rgb(11 12 14 / 0.08), 0 8px 28px -6px rgb(11 12 14 / 0.18);
+
+  --animate-signal-pulse: signal-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes signal-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.375rem;
+  font-feature-settings: "ss01" off;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(255 79 0 / 0.18);
+}
+
+/* One focus treatment everywhere: the orange pointer. */
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 1px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-ink);
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+}
+
+/* ----- React Flow: same system as the rest of the UI ----- */
+.react-flow__node-engine {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.react-flow {
+  --xy-edge-stroke: var(--color-line-strong);
+  --xy-edge-stroke-selected: var(--color-signal);
+  --xy-connectionline-stroke: var(--color-signal);
+  --xy-handle-background-color: var(--color-surface);
+  --xy-handle-border-color: var(--color-ink);
+  --xy-controls-button-background-color: var(--color-surface);
+  --xy-controls-button-background-color-hover: var(--color-fill);
+  --xy-controls-button-border-color: var(--color-line);
+  --xy-controls-button-color: var(--color-ink);
+  --xy-minimap-background-color: var(--color-surface);
+  --xy-minimap-mask-background-color: rgb(233 234 236 / 0.6);
+  --xy-minimap-node-background-color: var(--color-line);
+  --xy-selection-background-color: rgb(255 79 0 / 0.06);
+  --xy-selection-border: 1px dashed var(--color-signal);
+}
+
+.react-flow__controls {
+  box-shadow: none;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.react-flow__minimap {
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:focus .react-flow__edge-path {
+  stroke: var(--color-signal);
+}

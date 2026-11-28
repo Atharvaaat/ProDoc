@@ -1,0 +1,44 @@
+[project]
+name = "prodoc"
+version = "0.1.0"
+description = "ProDoc — multimodal content intelligence platform (backend)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "sqlalchemy>=2.0",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "python-multipart>=0.0.9",
+    "pymupdf>=1.24",
+    "pillow>=10.0",
+    "httpx>=0.27",
+    "cryptography>=42",
+    "anthropic>=2.14",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.1"]
+s3 = ["boto3>=1.34"]
+sftp = ["paramiko>=3.4"]  # SFTP connections (connector is a stub for now)
+# Local OCR engines — install any subset; each lights up in /api/v1/ocr/providers.
+ocr-rapid = ["rapidocr_onnxruntime>=1.3"]
+ocr-paddle = ["paddlepaddle>=2.6", "paddleocr>=2.7"]
+ocr-easy = ["easyocr>=1.7"]
+ocr-doctr = ["python-doctr[torch]>=0.9"]
+aws = ["boto3>=1.34"]  # Amazon Textract
+convert = ["python-docx>=1.1"]  # DOCX export (convert engine); office → PDF uses LibreOffice (soffice)
+translate-local = ["transformers>=4.40", "sentencepiece>=0.2", "torch>=2.2"]  # offline NLLB translation
+vision-yolo = ["ultralytics>=8.2"]  # local closed-vocabulary detection (vision engine, provider "yolo")
+media-whisper = ["faster-whisper>=1.0"]  # local transcription (media engine, provider "faster_whisper"); needs ffmpeg
+dev = ["pytest>=8", "httpx>=0.27", "reportlab>=4.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["prodoc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

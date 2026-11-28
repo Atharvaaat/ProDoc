@@ -1,0 +1,10 @@
+# conda env create -f environment.yml && conda activate Prodoc_env
+name: Prodoc_env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - tesseract          # optional: enables the "tesseract" OCR provider
+  - pip:
+      - -e .[dev,ocr-rapid]
